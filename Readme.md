@@ -1,7 +1,45 @@
 # Multi-threaded Item Processing System
 
 A C++ application demonstrating two-part multi-threaded item processing with JSON serialization. Part One generates items across multiple threads and exports to JSON. Part Two reads a JSON file and processes items in parallel.
+## main story
+**Problem Statement**
 
+The desired output is a program that receives two types of input and behaves based on the input type. The first type is a number and the second type is a file name (the user is only allowed to enter one of these two input types in each execution). The program's behavior based on the input will be as follows (parts one and two):
+
+**Part One:**
+If the user enters a number as input:
+
+1) The desired program receives a number between 1000 and 100000 from the user and creates one Thread for every 1000 units (for example, for input 10000, 10 Threads are created).
+
+2) Each created thread is assigned an English alphabet letter as a name (such as a, b, c, ...), and in each thread, 1000 object items are created with the following conditions:
+
+```
+Class Item {
+    int _id;
+    string _name;
+}
+```
+
+The values of id and name for each object are determined as follows:
+- **id**: For each object, it equals its index from one to 1000 (example: first object is 1, second object is 2, ..., last object is 1000)
+- **name**: For each object, it consists of the combination of the thread name and the object's id.
+
+Examples:
+- a1: name of the first object from the first thread
+- c10: name of the 10th object from the third thread
+
+4) A JSON file named "item" is created alongside the program, and each Thread saves its objects inside it. The structure of the JSON file will ultimately be as follows (the order of objects in the file is not important):
+
+```json
+[{_id:1, _name: a-1}, {_id:2, _name: a-2}, {_id:1, _name: b-1}, {_id:2, _name: b-2}, ...]
+```
+
+**Part Two:**
+If the user enters a file name as input:
+
+1) The program receives the user's input, which includes the file name/address (which is a JSON file - the format of the file is the same as the file created in part one), and based on the number of items in the file, creates a number of Threads (one Thread for every 1000 items).
+
+2) Each Thread reads 1000 items from the file, and for each item, creates and initializes an object of type Item class (which was explained in part one) and inserts this object into a global list named `items`.
 ## Features
 
 - **Two-part architecture**: Item generation (Part One) and JSON file processing (Part Two)
